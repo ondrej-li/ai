@@ -18,7 +18,7 @@ The web server (nginx) records standard HTTP access and error logs (IP address, 
 
 ## Comments
 
-If you submit a comment on an article, your chosen display name and comment text are stored in our self-hosted SQLite database at `comments.ondralinek.cz` once you click the 24-hour verification link sent to your email address. Your email address is used solely to deliver that confirmation link and is never published or stored in plaintext — only a one-way SHA-256 hash is kept for abuse rate limiting. Unconfirmed comments are deleted automatically after 24 hours. To request removal of a published comment, email [me@ondralinek.cz](mailto:me@ondralinek.cz).
+If you submit a comment on an article, your chosen display name and comment text are stored in our self-hosted SQLite database at `comments.ondralinek.cz`. Once you click the 24-hour verification link sent to your email address, only your display name and comment text are checked by an automated abuse-moderation classifier (DeepSeek API, with zero tools) before being embedded statically into the article page. Your email address is used solely to deliver the confirmation link and is never shared with the classifier, published, or stored in plaintext — only a one-way SHA-256 hash is kept for abuse rate limiting. Unconfirmed comments are deleted automatically after 24 hours. To request removal of a published comment, email [me@ondralinek.cz](mailto:me@ondralinek.cz).
 
 ## Imprint & Contact
 

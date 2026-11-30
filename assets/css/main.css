@@ -1246,6 +1246,12 @@
     font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
   }
 
+  .comments-count {
+    color: var(--text-muted);
+    font-size: 0.85em;
+    font-weight: 450;
+  }
+
   .comments-status {
     color: var(--text-muted);
     font-size: 0.875rem;

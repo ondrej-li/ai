@@ -213,10 +213,10 @@ other = "Odeslat ověřovací odkaz"
 other = "Odesílám…"
 
 [comments_sent]
-other = "Pokud byly údaje platné, poslali jsme vám e-mail s ověřovacím odkazem. Klikněte na něj do 24 hodin pro zveřejnění komentáře."
+other = "Pokud byly údaje platné, poslali jsme vám e-mail s ověřovacím odkazem. Klikněte na něj do 24 hodin — po rychlé automatické kontrole se komentář během několika minut objeví pod článkem."
 
 [comments_submit_error]
 other = "Službu komentářů se nepodařilo kontaktovat. Zkuste to prosím později."
 
 [comments_noscript]
-other = "Pro načítání a podepisování komentářů je potřeba JavaScript."
+other = "Pro podepsání a odeslání nového komentáře je potřeba JavaScript."

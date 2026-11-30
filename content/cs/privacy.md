@@ -18,7 +18,7 @@ Webový server (nginx) ukládá standardní přístupové a chybové logy HTTP (
 
 ## Komentáře
 
-Pokud pod článkem odešlete komentář, vámi zvolené jméno a text komentáře se po kliknutí na ověřovací odkaz (platný 24 hodin) uloží do naší vlastní databáze SQLite na `comments.ondralinek.cz`. Vaše e-mailová adresa slouží výhradně k doručení potvrzovacího odkazu, nikdy se nezveřejňuje ani neukládá v čitelné podobě — pro ochranu proti zneužití uchováváme pouze její jednosměrný otisk (SHA-256). Nepotvrzené komentáře se po 24 hodinách automaticky mažou. O smazání zveřejněného komentáře můžete kdykoliv požádat e-mailem na [me@ondralinek.cz](mailto:me@ondralinek.cz).
+Pokud pod článkem odešlete komentář, vámi zvolené jméno a text komentáře se uloží do naší vlastní databáze SQLite na `comments.ondralinek.cz`. Po kliknutí na ověřovací odkaz (platný 24 hodin) projde pouze jméno a text komentáře krátkou automatickou kontrolou proti zneužití (DeepSeek API bez nástrojů) a poté se komentář staticky vloží přímo do stránky článku. Vaše e-mailová adresa slouží výhradně k doručení potvrzovacího odkazu, nikdy se nepředává moderaci, nezveřejňuje ani neukládá v čitelné podobě — pro ochranu proti zneužití uchováváme pouze její jednosměrný otisk (SHA-256). Nepotvrzené komentáře se po 24 hodinách automaticky mažou. O smazání zveřejněného komentáře můžete kdykoliv požádat e-mailem na [me@ondralinek.cz](mailto:me@ondralinek.cz).
 
 ## Provozovatel a kontakt
 

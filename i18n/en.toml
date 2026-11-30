@@ -213,10 +213,10 @@ other = "Send verification link"
 other = "Sending…"
 
 [comments_sent]
-other = "If your details were valid, a verification link has been sent to your email. Click it within 24 hours to publish your comment."
+other = "If your details were valid, a verification link has been sent to your email. Click it within 24 hours—after a quick automated check, your comment will appear on the article within a few minutes."
 
 [comments_submit_error]
 other = "Could not reach the comment service. Please try again later."
 
 [comments_noscript]
-other = "JavaScript is required to load and sign comments."
+other = "JavaScript is required to sign and submit a new comment."
