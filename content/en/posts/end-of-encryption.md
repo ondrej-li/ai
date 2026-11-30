@@ -1,7 +1,8 @@
 ---
-title: "The End of Encryption as We Know It"
+title: "The End of Encryption as We Know It, corrected"
 date: 2026-11-30T08:50:00+01:00
-description: "What happens if AI breaks asymmetric encryption? From Apple Pay and Wi-Fi to software updates — and what we can still do today."
+lastmod: 2026-11-30T15:15:00+01:00
+description: "Correction: the RSA cracking rumor appears false, though other discoveries exist. Still, what would happen if AI broke asymmetric encryption?"
 translationKey: "end-of-encryption"
 tags:
   - "ai"
@@ -9,6 +10,8 @@ tags:
   - "security"
   - "cryptography"
 ---
+
+> **Correction:** It looks like the rumor about RSA being broken is false. There do appear to be some new discoveries, but they are not related to cracking RSA.
 
 Picture this — you walk into a café, order a coffee, and pay with Apple Pay; a notification arrives from your bank while you connect to Wi-Fi and send the receipt to your company for reimbursement. As soon as you are online, your device pulls down software updates and you fire off a few emails.
 

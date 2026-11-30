@@ -1,7 +1,8 @@
 ---
-title: "Konec šifrování, jak jej známe"
+title: "Konec šifrování, jak jej známe (opraveno)"
 date: 2026-11-30T08:50:00+01:00
-description: "Co se stane, když AI prolomí asymetrické šifrování? Od Apple Pay a Wi-Fi po aktualizace softwaru — a co můžeme udělat už dnes."
+lastmod: 2026-11-30T15:15:00+01:00
+description: "Oprava: fáma o prolomení RSA se nepotvrdila, nové objevy se týkají něčeho jiného. Co by se ale stalo, kdyby AI asymetrické šifrování prolomila?"
 translationKey: "end-of-encryption"
 tags:
   - "ai"
@@ -9,6 +10,8 @@ tags:
   - "bezpecnost"
   - "kryptografie"
 ---
+
+> **Oprava:** Podle všeho se fáma o prolomení RSA nezakládá na pravdě. Nějaké nové objevy tu sice jsou, ale nesouvisejí s prolomením RSA.
 
 Představte si to — jdete do kavárny, dáte si kávu a zaplatíte přes Apple Pay, přijde vám notifikace od banky, vy se mezitím připojíte k Wi-Fi a pošlete firmě účtenku k proplacení. Hned jak se připojíte, stáhnete si aktualizace softwaru a pošlete pár e-mailů.
 
