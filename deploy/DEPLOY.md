@@ -43,3 +43,18 @@ The infrastructure side is done; the site is live and deploys from `main`.
 warnings are content decisions, not infrastructure: no `/terms/` link and no
 analytics. Publishing is now `git push` to `main`; the agent account cannot
 publish this web root (`vps-site` refuses deploy-managed sites).
+
+## Comments service handoff
+
+Comments are powered by the shared Go + SQLite service in
+[`ondrej-li/comments`](https://github.com/ondrej-li/comments) (`https://comments.ondralinek.cz`).
+See [`deploy/DEPLOY_HANDOFF.md`](https://github.com/ondrej-li/comments/blob/main/deploy/DEPLOY_HANDOFF.md)
+in that repository for the complete `deploy`-account setup steps:
+
+1. Deploy `comments-server` + `comments-sign` + `hugo-build-with-comments`.
+2. Generate `magic` and `ai` EC P-256 keypairs under `/etc/comments/keys/`.
+3. Install the `comments.ondralinek.cz` vhost/TLS and install the updated
+   `deploy/nginx/ai-headers.conf` (adds `https://comments.ondralinek.cz` to
+   `connect-src` and `form-action`).
+4. Update `[site.ai]` in `/etc/site-deploy/sites.toml` to run
+   `/usr/local/bin/hugo-build-with-comments ai /etc/comments/keys/ai.ec.key.pem`.

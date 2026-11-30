@@ -160,3 +160,63 @@ other = "Topic index of Ondra Linek's essays and notes on artificial intelligenc
 
 [table_region_label]
 other = "Data table"
+
+[comments_kicker]
+other = "TRANSMISSIONS // COMMENTS"
+
+[comments_heading]
+other = "Comments"
+
+[comments_loading]
+other = "Loading comments…"
+
+[comments_empty]
+other = "No comments yet. Be the first to leave a note."
+
+[comments_load_error]
+other = "Comments are temporarily unavailable."
+
+[comments_form_heading]
+other = "Leave a comment"
+
+[comments_label_name]
+other = "Name"
+
+[comments_hint_name]
+other = "Displayed publicly next to your comment (up to 80 characters)."
+
+[comments_error_name]
+other = "Please enter your name (1–80 characters)."
+
+[comments_label_email]
+other = "Email"
+
+[comments_hint_email]
+other = "Used only to send a 24-hour verification link. Never published or stored in plaintext."
+
+[comments_error_email]
+other = "Please enter a valid email address (for example, you@example.com)."
+
+[comments_label_body]
+other = "Comment"
+
+[comments_hint_body]
+other = "Plain text, 2–4000 characters."
+
+[comments_error_body]
+other = "Please write a comment (at least 2 characters)."
+
+[comments_submit]
+other = "Send verification link"
+
+[comments_sending]
+other = "Sending…"
+
+[comments_sent]
+other = "If your details were valid, a verification link has been sent to your email. Click it within 24 hours to publish your comment."
+
+[comments_submit_error]
+other = "Could not reach the comment service. Please try again later."
+
+[comments_noscript]
+other = "JavaScript is required to load and sign comments."

@@ -1227,6 +1227,176 @@
     border-block-start: 1px solid var(--border-subtle);
   }
 
+  /* Comments (per forms.md & accessible-error-announcement.md) */
+  .comments {
+    margin-block-start: 3rem;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 1.5rem;
+    max-inline-size: 65ch;
+  }
+
+  .comments-header {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .comments-header h2 {
+    font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  }
+
+  .comments-status {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+
+  .comment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .comment-item {
+    padding: 1.15rem 1.25rem;
+    background: var(--surface-1);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-md);
+  }
+
+  .comment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-block-end: 0.65rem;
+    padding-block-end: 0.55rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .comment-author {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .comment-date {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .comment-body {
+    color: var(--text-secondary);
+    white-space: pre-wrap;
+    line-height: 1.65;
+  }
+
+  .comment-form {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--surface-1);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-md);
+  }
+
+  .comment-form h3 {
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  }
+
+  .comment-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .comment-field label {
+    color: var(--text-primary);
+    font-weight: 550;
+    font-size: 0.95rem;
+  }
+
+  .field-hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .comment-field input,
+  .comment-field textarea {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: 0.7rem 0.9rem;
+    font-size: max(1rem, 1em);
+    line-height: 1.5;
+    background: var(--surface-0);
+    color: var(--text-primary);
+    border: 1px solid var(--border-ui);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease;
+  }
+
+  .comment-field textarea {
+    resize: vertical;
+    min-block-size: 7.5rem;
+  }
+
+  .comment-field input:hover,
+  .comment-field textarea:hover {
+    border-color: var(--text-muted);
+  }
+
+  .comment-field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) {
+    border-color: #ff8a8a;
+  }
+
+  .field-error {
+    display: none;
+    color: #ff9c9c;
+    font-size: 0.875rem;
+  }
+
+  .comment-field :is(input, textarea):is(:user-invalid, .user-invalid-fallback) + .field-error {
+    display: block;
+  }
+
+  .comment-hp {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+  }
+
+  .comment-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .comment-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .comment-form-status {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    min-block-size: 1.4em;
+  }
+
+  .comment-form-status[data-state="ok"] {
+    color: var(--accent);
+  }
+
+  .comment-form-status[data-state="error"] {
+    color: #ff9c9c;
+  }
+
   /* Footer */
   .site-footer {
     border-block-start: 1px solid var(--border-subtle);
@@ -1308,6 +1478,10 @@
     .code-block,
     .prose table,
     .prose tbody tr,
+    .comment-item,
+    .comment-form,
+    .comment-field input,
+    .comment-field textarea,
     .menu-button,
     .btn,
     .tag,

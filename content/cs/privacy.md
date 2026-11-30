@@ -16,6 +16,10 @@ translationKey: "privacy"
 
 Webový server (nginx) ukládá standardní přístupové a chybové logy HTTP (IP adresa, čas, požadovaná cesta, stavový kód a User-Agent) výhradně pro zajištění spolehlivosti provozu, ochranu před zneužitím a bezpečnostní dohled. Logy se automaticky rotují, nepropojují se s jinými zdroji a nikam se nepředávají.
 
+## Komentáře
+
+Pokud pod článkem odešlete komentář, vámi zvolené jméno a text komentáře se po kliknutí na ověřovací odkaz (platný 24 hodin) uloží do naší vlastní databáze SQLite na `comments.ondralinek.cz`. Vaše e-mailová adresa slouží výhradně k doručení potvrzovacího odkazu, nikdy se nezveřejňuje ani neukládá v čitelné podobě — pro ochranu proti zneužití uchováváme pouze její jednosměrný otisk (SHA-256). Nepotvrzené komentáře se po 24 hodinách automaticky mažou. O smazání zveřejněného komentáře můžete kdykoliv požádat e-mailem na [me@ondralinek.cz](mailto:me@ondralinek.cz).
+
 ## Provozovatel a kontakt
 
 - **Provozovatel:** Ondra Linek

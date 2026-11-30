@@ -3,6 +3,9 @@ public/
 resources/_gen/
 .hugo_build.lock
 
+# Generated build-time EC-signed comments token (never commit)
+data/comments_token.json
+
 # Local caches & OS files
 .cache/
 .DS_Store

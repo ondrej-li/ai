@@ -160,3 +160,63 @@ other = "Seznam témat v esejích a poznámkách Ondry Linka o umělé inteligen
 
 [table_region_label]
 other = "Přehledová tabulka"
+
+[comments_kicker]
+other = "PŘENOSY // KOMENTÁŘE"
+
+[comments_heading]
+other = "Komentáře"
+
+[comments_loading]
+other = "Načítám komentáře…"
+
+[comments_empty]
+other = "Zatím tu nejsou žádné komentáře. Buďte první."
+
+[comments_load_error]
+other = "Komentáře jsou dočasně nedostupné."
+
+[comments_form_heading]
+other = "Přidat komentář"
+
+[comments_label_name]
+other = "Jméno"
+
+[comments_hint_name]
+other = "Zobrazí se veřejně u komentáře (max. 80 znaků)."
+
+[comments_error_name]
+other = "Zadejte prosím své jméno (1–80 znaků)."
+
+[comments_label_email]
+other = "E-mail"
+
+[comments_hint_email]
+other = "Slouží jen k zaslání ověřovacího odkazu (platnost 24 h). Nikdy se nezveřejňuje ani neukládá v čitelné podobě."
+
+[comments_error_email]
+other = "Zadejte prosím platnou e-mailovou adresu (např. vy@example.cz)."
+
+[comments_label_body]
+other = "Komentář"
+
+[comments_hint_body]
+other = "Prostý text, 2–4000 znaků."
+
+[comments_error_body]
+other = "Napište prosím komentář (alespoň 2 znaky)."
+
+[comments_submit]
+other = "Odeslat ověřovací odkaz"
+
+[comments_sending]
+other = "Odesílám…"
+
+[comments_sent]
+other = "Pokud byly údaje platné, poslali jsme vám e-mail s ověřovacím odkazem. Klikněte na něj do 24 hodin pro zveřejnění komentáře."
+
+[comments_submit_error]
+other = "Službu komentářů se nepodařilo kontaktovat. Zkuste to prosím později."
+
+[comments_noscript]
+other = "Pro načítání a podepisování komentářů je potřeba JavaScript."

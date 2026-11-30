@@ -47,7 +47,14 @@
       </p>
       {{- end }}
     </footer>
+    {{ partial "comments.html" . }}
     {{- end }}
   </div>
 </article>
+{{ end }}
+{{ define "scripts" }}
+{{- if and (eq .Section "posts") site.Params.comments.enabled site.Data.comments_token.token -}}
+  {{- $cjs := resources.Get "js/comments.js" | minify | fingerprint "sha256" }}
+  <script type="module" src="{{ $cjs.RelPermalink }}" integrity="{{ $cjs.Data.Integrity }}"></script>
+{{- end -}}
 {{ end }}

@@ -16,6 +16,10 @@ translationKey: "privacy"
 
 The web server (nginx) records standard HTTP access and error logs (IP address, timestamp, requested path, status code, and user agent) strictly for operational reliability, abuse prevention, and security monitoring. Logs are rotated automatically and are not combined with other data sources or shared externally.
 
+## Comments
+
+If you submit a comment on an article, your chosen display name and comment text are stored in our self-hosted SQLite database at `comments.ondralinek.cz` once you click the 24-hour verification link sent to your email address. Your email address is used solely to deliver that confirmation link and is never published or stored in plaintext — only a one-way SHA-256 hash is kept for abuse rate limiting. Unconfirmed comments are deleted automatically after 24 hours. To request removal of a published comment, email [me@ondralinek.cz](mailto:me@ondralinek.cz).
+
 ## Imprint & Contact
 
 - **Operator:** Ondra Linek

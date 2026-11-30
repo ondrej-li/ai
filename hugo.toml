@@ -24,6 +24,11 @@ enableEmoji = false
   source = "https://github.com/ondrej-li/ai"
   unitId = "UNIT-01 // AI-LOG"
 
+[params.comments]
+  enabled = true
+  site = "ai"
+  endpoint = "https://comments.ondralinek.cz"
+
 [languages]
   [languages.en]
     languageName = "English"
