@@ -209,6 +209,9 @@ other = "Please write a comment (at least 2 characters)."
 [comments_submit]
 other = "Send verification link"
 
+[comments_verifying]
+other = "Verifying…"
+
 [comments_sending]
 other = "Sending…"
 

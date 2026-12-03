@@ -209,6 +209,9 @@ other = "Napište prosím komentář (alespoň 2 znaky)."
 [comments_submit]
 other = "Odeslat ověřovací odkaz"
 
+[comments_verifying]
+other = "Ověřuji…"
+
 [comments_sending]
 other = "Odesílám…"
 

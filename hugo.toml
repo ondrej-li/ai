@@ -28,6 +28,8 @@ enableEmoji = false
   enabled = true
   site = "ai"
   endpoint = "https://comments.ondralinek.cz"
+  pow_bits = 17
+  pow_rounds = 4
 
 [languages]
   [languages.en]
