@@ -1,7 +1,7 @@
 ---
 title: "The End of Encryption as We Know It, corrected"
 date: 2026-11-30T08:50:00+01:00
-lastmod: 2026-11-30T15:15:00+01:00
+lastmod: 2026-12-05T21:15:00+01:00
 description: "Correction: the RSA cracking rumor appears false, though other discoveries exist. Still, what would happen if AI broke asymmetric encryption?"
 translationKey: "end-of-encryption"
 tags:
@@ -12,6 +12,8 @@ tags:
 ---
 
 > **Correction:** It looks like the rumor about RSA being broken is false. There do appear to be some new discoveries, but they are not related to cracking RSA.
+>
+> **Update (December 5, 2026):** That correction turned out to be wrong. Anthropic and OpenAI have now officially confirmed that unreleased models independently found mathematical weaknesses in internet cryptography — see the [joint statement and timeline](/posts/anthropic-openai-cryptography-statement/).
 
 Picture this — you walk into a café, order a coffee, and pay with Apple Pay; a notification arrives from your bank while you connect to Wi-Fi and send the receipt to your company for reimbursement. As soon as you are online, your device pulls down software updates and you fire off a few emails.
 

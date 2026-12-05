@@ -1,7 +1,7 @@
 ---
 title: "Konec šifrování, jak jej známe (opraveno)"
 date: 2026-11-30T08:50:00+01:00
-lastmod: 2026-11-30T15:15:00+01:00
+lastmod: 2026-12-05T21:15:00+01:00
 description: "Oprava: fáma o prolomení RSA se nepotvrdila, nové objevy se týkají něčeho jiného. Co by se ale stalo, kdyby AI asymetrické šifrování prolomila?"
 translationKey: "end-of-encryption"
 tags:
@@ -12,6 +12,8 @@ tags:
 ---
 
 > **Oprava:** Podle všeho se fáma o prolomení RSA nezakládá na pravdě. Nějaké nové objevy tu sice jsou, ale nesouvisejí s prolomením RSA.
+>
+> **Aktualizace (5. prosince 2026):** Tahle oprava se ukázala jako mylná. Anthropic a OpenAI oficiálně potvrdily, že jejich nevydané modely nezávisle objevily matematické slabiny v internetové kryptografii — viz [společné prohlášení a časová osa](/cs/posts/anthropic-openai-cryptography-statement/).
 
 Představte si to — jdete do kavárny, dáte si kávu a zaplatíte přes Apple Pay, přijde vám notifikace od banky, vy se mezitím připojíte k Wi-Fi a pošlete firmě účtenku k proplacení. Hned jak se připojíte, stáhnete si aktualizace softwaru a pošlete pár e-mailů.
 
