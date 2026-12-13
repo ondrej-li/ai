@@ -44,11 +44,24 @@ make dev     # live preview at http://127.0.0.1:1313
 
 Before finishing any change:
 
-1. Run `make build` and check both English (`/`) and Czech (`/cs/`) outputs.
+1. Run `make build` (or `hugo --minify --cleanDestinationDir`) and check both English (`/`) and Czech (`/cs/`) outputs.
 2. Keep the strict CSP in `deploy/nginx/ai-headers.conf` satisfied: **no inline
    `style="..."`**, **no inline `<script>`**, and **no third-party origins**.
 3. Ensure every page has a unique `<title>` (15–65 chars), `<meta name="description">`
    (50–160 chars), valid `hreflang` alternates, and zero missing `alt` attributes.
+4. Commit, push to `origin/main`, and monitor the release until it is live (see below).
+
+## Publish and monitor release (MANDATORY)
+
+Unless the user explicitly asks to keep changes local, drafted, or on a separate branch:
+
+1. **Commit and push** the verified changes to `origin/main` (do not leave finished work uncommitted in the working tree; leave unrelated untracked files such as `drafts/` unstaged).
+2. **Wait for and verify the live deploy:** The `deploy` account runs `site-deploy` on a 5-minute timer from `origin/main`. Monitor until `https://ai.ondralinek.cz/deployed.json` matches `git rev-parse origin/main` (and check `site-status --site ai` if available):
+   ```sh
+   curl -fsS https://ai.ondralinek.cz/deployed.json
+   git rev-parse origin/main
+   ```
+3. **Spot-check live URLs:** Confirm the published English (`/`) and Czech (`/cs/`) pages return HTTP 200 and serve the updated content before telling the user the release is live.
 
 ## House rules
 
