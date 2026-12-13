@@ -851,6 +851,7 @@
   .card-meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.45rem;
     color: var(--text-muted);
     font-size: 0.8125rem;
@@ -981,9 +982,37 @@
   .article-meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
     color: var(--text-muted);
     font-size: 0.85rem;
+  }
+
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.5rem;
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid color-mix(in oklab, var(--amber) 55%, var(--border-ui));
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 550;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  a.ai-badge {
+    min-block-size: 1.75rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  a.ai-badge:hover {
+    background: color-mix(in oklab, var(--amber) 22%, transparent);
+    border-color: var(--amber);
+    text-decoration: none;
   }
 
   .article-translations {
@@ -1225,6 +1254,42 @@
     margin-block-start: 3rem;
     padding-block-start: 1.5rem;
     border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .ai-disclosure {
+    display: grid;
+    gap: 0.55rem;
+    max-inline-size: 65ch;
+    padding: 1.05rem 1.25rem;
+    background: var(--surface-1);
+    border: 1px solid color-mix(in oklab, var(--amber) 45%, var(--border-ui));
+    border-inline-start: 3px solid var(--amber);
+    border-radius: var(--radius-sm);
+    scroll-margin-block-start: 5.5rem;
+  }
+
+  .ai-disclosure-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--amber);
+    font-size: 0.78rem;
+    font-weight: 550;
+    letter-spacing: 0.08em;
+  }
+
+  .ai-disclosure-dot {
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--amber);
+    flex-shrink: 0;
+  }
+
+  .ai-disclosure-body {
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.6;
   }
 
   /* Comments (per forms.md & accessible-error-announcement.md) */
@@ -1469,7 +1534,8 @@
     .site-menu a,
     .footer-nav a,
     .tag,
-    .text-link {
+    .text-link,
+    a.ai-badge {
       min-block-size: 2.75rem;
     }
   }
@@ -1480,6 +1546,8 @@
     .site-footer,
     .robot-unit,
     .standby-panel,
+    .ai-disclosure,
+    .ai-badge,
     .card,
     .code-block,
     .prose table,
@@ -1505,7 +1573,8 @@
     .robot-beacon,
     .robot-eye,
     .robot-led,
-    .standby-dot {
+    .standby-dot,
+    .ai-disclosure-dot {
       fill: Highlight;
       background: Highlight;
     }

@@ -13,10 +13,14 @@
         <span aria-hidden="true">·</span>
         <span>{{ i18n "updated_on" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time></span>
         {{- end }}
+        {{- if .Params.aiAssisted }}
+        <span aria-hidden="true">·</span>
+        <a class="ai-badge" href="#ai-disclosure">{{ i18n "ai_assisted_badge" }}</a>
+        {{- end }}
       </p>
       {{- end }}
       <h1>{{ .Title }}</h1>
-      {{- with .Description }}
+      {{- with (.Params.lede | default .Description) }}
       <p class="page-lede">{{ . }}</p>
       {{- end }}
       {{- if .IsTranslated }}
@@ -34,6 +38,15 @@
 
     {{- if $isPost }}
     <footer class="article-footer">
+      {{- if .Params.aiAssisted }}
+      <div class="ai-disclosure" id="ai-disclosure">
+        <p class="ai-disclosure-kicker mono">
+          <span class="ai-disclosure-dot" aria-hidden="true"></span>
+          <span>{{ i18n "ai_assisted_kicker" }}</span>
+        </p>
+        <p class="ai-disclosure-body">{{ with .Params.aiNote }}{{ . }}{{ else }}{{ i18n "ai_assisted_footer" }}{{ end }}</p>
+      </div>
+      {{- end }}
       {{- with .GetTerms "tags" }}
       <ul class="tag-list">
         {{- range . }}

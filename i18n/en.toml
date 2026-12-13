@@ -104,6 +104,15 @@ other = "Published"
 [updated_on]
 other = "Updated"
 
+[ai_assisted_badge]
+other = "AI-assisted"
+
+[ai_assisted_kicker]
+other = "AI-ASSISTED // DISCLOSURE"
+
+[ai_assisted_footer]
+other = "This article was written with the help of AI. The core ideas, arguments, and editorial direction are mine, while an AI assistant helped draft, structure, and polish the text."
+
 [back_to_articles]
 other = "All articles"
 

@@ -4,6 +4,10 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
       <span aria-hidden="true">·</span>
       <span>{{ i18n "reading_time" .ReadingTime }}</span>
+      {{- if .Params.aiAssisted }}
+      <span aria-hidden="true">·</span>
+      <span class="ai-badge">{{ i18n "ai_assisted_badge" }}</span>
+      {{- end }}
     </p>
     <h3>
       <a class="card-link" href="{{ .RelPermalink }}">{{ .Title }}</a>

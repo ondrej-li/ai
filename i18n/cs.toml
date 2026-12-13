@@ -104,6 +104,15 @@ other = "Publikováno"
 [updated_on]
 other = "Aktualizováno"
 
+[ai_assisted_badge]
+other = "S pomocí AI"
+
+[ai_assisted_kicker]
+other = "S POMOCÍ AI // UPOZORNĚNÍ"
+
+[ai_assisted_footer]
+other = "Tento článek vznikl s pomocí AI. Základní myšlenky, argumenty a redakční vedení jsou moje, zatímco AI asistent pomohl s formulací, strukturou a doladěním textu."
+
 [back_to_articles]
 other = "Všechny články"
 

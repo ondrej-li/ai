@@ -45,6 +45,8 @@ tags:
 - `description`: 50–160 characters; used in article cards, RSS, Open Graph, and `<meta name="description">`.
 - `date`: full ISO-8601 timestamp with timezone offset.
 - `translationKey`: identical across the English and Czech files.
+- `lede` (optional): longer on-page subtitle when you want more detail below `<h1>` than the 50–160 character `description`.
+- `aiAssisted` (optional): set to `true` to show an unmistakable AI-assisted badge on cards/headers and a disclosure block in the article footer (override the default notice per post with `aiNote`).
 - `draft`: omit or set `false` to publish.
 
 ## 3. Images and code blocks
