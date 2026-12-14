@@ -3,8 +3,10 @@
 <article class="wrap article-page">
   <header class="article-header">
     <h1>{{ .Title }}</h1>
-    {{- if $isPost }}
     <p class="article-meta mono">
+      <a class="back-link" href="{{ site.Home.RelPermalink }}">← {{ i18n "back_to_index" }}</a>
+      {{- if $isPost }}
+      <span aria-hidden="true">·</span>
       <time datetime="{{ .Date.Format "2006-01-02" }}" data-format="date">{{ .Date.Format "2006-01-02" }}</time>
       <span aria-hidden="true">·</span>
       <span>{{ i18n "reading_time_short" .ReadingTime }}</span>
@@ -16,6 +18,7 @@
       <span aria-hidden="true">·</span>
       <a class="ai-badge" href="#ai-disclosure">{{ i18n "ai_assisted_badge" }}</a>
       {{- end }}
+      {{- end }}
       {{- if .IsTranslated }}
         {{- range .Translations }}
       <span aria-hidden="true">·</span>
@@ -23,13 +26,6 @@
         {{- end }}
       {{- end }}
     </p>
-    {{- else if .IsTranslated }}
-    <p class="article-meta mono">
-      {{- range .Translations }}
-      <a class="meta-link" href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ i18n "also_in_lang" }} {{ .Language.LanguageName }}</a>
-      {{- end }}
-    </p>
-    {{- end }}
     {{- with (.Params.lede | default .Description) }}
     <p class="page-lede">{{ . }}</p>
     {{- end }}
@@ -47,23 +43,23 @@
       <p class="ai-disclosure-body">{{ with .Params.aiNote }}{{ . }}{{ else }}{{ i18n "ai_assisted_footer" }}{{ end }}</p>
     </div>
     {{- end }}
-    {{- with .GetTerms "tags" }}
-    <ul class="tag-list">
-      {{- range . }}
-      <li><a class="tag mono" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+    <div class="article-footer-row">
+      {{- with .GetTerms "tags" }}
+      <ul class="tag-list">
+        {{- range . }}
+        <li><a class="tag mono" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
       {{- end }}
-    </ul>
-    {{- end }}
-    <p class="article-back">
       <a class="back-link mono" href="{{ site.Home.RelPermalink }}">← {{ i18n "back_to_index" }}</a>
-    </p>
+    </div>
   </footer>
   {{ partial "comments.html" . }}
   {{- else }}
   <footer class="article-footer">
-    <p class="article-back">
+    <div class="article-footer-row">
       <a class="back-link mono" href="{{ site.Home.RelPermalink }}">← {{ i18n "back_to_index" }}</a>
-    </p>
+    </div>
   </footer>
   {{- end }}
 </article>

@@ -83,7 +83,7 @@ other = "AI-assisted"
 other = "This article was written with the help of AI. The core ideas, arguments, and editorial direction are mine, while an AI assistant helped draft, structure, and polish the text."
 
 [back_to_index]
-other = "idx"
+other = "Back"
 
 [back_to_articles]
 other = "All articles"

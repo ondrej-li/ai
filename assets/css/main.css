@@ -992,6 +992,18 @@
     border-block-start: 1px solid var(--border);
   }
 
+  .article-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+  }
+
+  .article-footer-row .tag-list + .back-link {
+    margin-inline-start: auto;
+  }
+
   .ai-disclosure {
     display: grid;
     gap: 0.4rem;
@@ -1058,6 +1070,11 @@
   .back-link:hover {
     color: var(--fg);
     text-decoration: underline;
+  }
+
+  .article-meta .back-link {
+    font-size: inherit;
+    min-block-size: 1.75rem;
   }
 
   /* 404 */
