@@ -1,6 +1,7 @@
 baseURL = "https://ai.ondralinek.cz/"
 title = "AI — Ondra Linek"
 enableRobotsTXT = true
+disableHugoGeneratorInject = true
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 summaryLength = 35
@@ -22,7 +23,6 @@ enableEmoji = false
   homeSite = "https://ondralinek.cz/"
   github = "https://github.com/ondrej-li"
   source = "https://github.com/ondrej-li/ai"
-  unitId = "UNIT-01 // AI-LOG"
 
 [params.comments]
   enabled = true

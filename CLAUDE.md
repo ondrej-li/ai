@@ -11,8 +11,8 @@ and the mandatory local Modern Web Guidance workflow.
 | `hugo.toml` | Bilingual Hugo config (EN default `/`, CS `/cs/`), taxonomies, Chroma class-based highlighting |
 | `content/en/`, `content/cs/` | Bilingual pages and articles (`posts/`, `about.md`, `privacy.md`), paired via `translationKey` |
 | `i18n/en.toml`, `i18n/cs.toml` | Localized UI strings |
-| `layouts/` | Semantic HTML5 templates, accessible code-block render hook, bespoke robot SVG partials |
-| `assets/css/main.css`, `assets/js/main.js` | Modern CSS (cascade layers, subgrid, container queries, popover/anchor nav) + minimal ES module |
+| `layouts/` | Semantic HTML5 templates (`idx` monthly index, accessible code-block & table render hooks, custom RSS) |
+| `assets/css/main.css`, `assets/js/main.js` | Modern CSS (cascade layers, light/dark `color-scheme`, container queries, hairline index) + locale date formatter |
 | `static/` | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png` |
 | `references/modern-web-guidance/` | Local vendored copy of `googlechrome/modern-web-guidance` (linked from `.claude/skills/modern-web-guidance`) |
 | `docs/AUTHORING.md` | How to write and publish a bilingual article pair |

@@ -1,0 +1,33 @@
+{{- $groups := .GroupByDate "2006-01" "desc" -}}
+{{- if gt (len $groups) 0 }}
+<div class="month-groups">
+  {{- range $groups }}
+  <section class="month-group">
+    <header class="month-head">
+      <h2 class="month-title" data-format="month" data-month="{{ .Key }}">{{ .Key }}</h2>
+      <span class="month-count mono">
+        <span aria-hidden="true">{{ printf "%02d" (len .Pages) }}</span>
+        <span class="visually-hidden">{{ i18n "month_count_label" (len .Pages) }}</span>
+      </span>
+    </header>
+    <ol class="article-list">
+      {{- range .Pages }}
+      <li>
+        <a class="article-row" href="{{ .RelPermalink }}">
+          <span class="row-title">{{ .Title }}</span>
+          <time class="row-date mono" datetime="{{ .Date.Format "2006-01-02" }}" data-format="date">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="row-sep mono" aria-hidden="true">·</span>
+          <span class="row-read mono">{{ i18n "reading_time_short" .ReadingTime }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</div>
+{{- else }}
+<div class="empty-state">
+  <h2>{{ i18n "empty_title" }}</h2>
+  <p>{{ i18n "empty_body" }}</p>
+</div>
+{{- end }}

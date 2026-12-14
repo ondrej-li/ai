@@ -1,32 +1,26 @@
 {{ define "main" }}
-<section class="section page-section">
-  <div class="wrap">
-    <header class="page-header">
-      <p class="kicker mono">INDEX // TAXONOMY</p>
-      <h1>{{ i18n "tags_heading" }}</h1>
-      <p class="page-lede">{{ i18n "tags_description" }}</p>
-    </header>
+<div class="wrap index-page">
+  <header class="page-header">
+    <h1>{{ i18n "tags_heading" }}</h1>
+    <p class="page-lede">{{ i18n "tags_description" }}</p>
+  </header>
 
-    {{- if gt (len .Data.Terms) 0 }}
-    <ul class="tag-index">
-      {{- range .Data.Terms.Alphabetical }}
-      <li>
-        <a class="tag-index-link" href="{{ .Page.RelPermalink }}">
-          <span class="tag-name">#{{ .Page.LinkTitle }}</span>
-          <span class="tag-count mono">{{ .Count }}</span>
-        </a>
-      </li>
-      {{- end }}
-    </ul>
-    {{- else }}
-    <div class="standby-panel">
-      <div class="standby-header mono">
-        <span class="standby-dot" aria-hidden="true"></span>
-        <span>{{ i18n "robot_status_standby" }}</span>
-      </div>
-      <p>{{ i18n "tags_empty" }}</p>
-    </div>
+  {{- if gt (len .Data.Terms) 0 }}
+  <ul class="term-list">
+    {{- range .Data.Terms.Alphabetical }}
+    <li>
+      <a class="term-row" href="{{ .Page.RelPermalink }}">
+        <span class="term-name mono">#{{ .Page.LinkTitle }}</span>
+        <span class="term-count mono">
+          <span aria-hidden="true">{{ printf "%02d" .Count }}</span>
+          <span class="visually-hidden">{{ i18n "month_count_label" .Count }}</span>
+        </span>
+      </a>
+    </li>
     {{- end }}
-  </div>
-</section>
+  </ul>
+  {{- else }}
+  <p class="empty-note">{{ i18n "tags_empty" }}</p>
+  {{- end }}
+</div>
 {{ end }}

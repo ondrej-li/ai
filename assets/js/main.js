@@ -1,63 +1,37 @@
-/* Responsive single-tree navigation controller following references/modern-web-guidance
-   (skills/modern-web-guidance/guides/ui-components/navbar.md).
-   Measures the natural inline header row with ResizeObserver and toggles `is-wide`
-   without hardcoded breakpoints, synchronizing the native `popover` attribute. */
+/* Progressive locale formatting for dates and monthly group headers.
+   Falls back to static ISO strings (YYYY-MM-DD / YYYY-MM) without JS. */
 
-const header = document.querySelector(".site-header");
-const inner = header?.querySelector(".header-inner");
-const menu = document.getElementById("site-menu");
-const trigger = header?.querySelector(".menu-button");
-
-if (header && inner && menu && trigger) {
-  const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
-  let lastCollapsedWidth = 0;
-
-  // Lightweight fallback (<= 20 lines) for browsers lacking native Popover API.
-  if (!supportsPopover) {
-    const close = () => menu.classList.remove("is-open");
-    trigger.addEventListener("click", () => menu.classList.toggle("is-open"));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") close();
-    });
-    document.addEventListener("click", (e) => {
-      if (!menu.contains(e.target) && !trigger.contains(e.target)) close();
-    });
+(() => {
+  if (typeof Intl === "undefined" || typeof Intl.DateTimeFormat !== "function") {
+    return;
   }
 
-  const measure = () => {
-    const wasWide = header.classList.contains("is-wide");
-    const width = header.clientWidth;
+  const pageLang = document.documentElement.lang || undefined;
 
-    // Avoid thrashing while collapsed: only re-measure when the header grows.
-    if (!wasWide && width <= lastCollapsedWidth) return;
+  const dateFmt = new Intl.DateTimeFormat(undefined, {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
 
-    const wasOpen = supportsPopover
-      ? menu.matches(":popover-open")
-      : menu.classList.contains("is-open");
+  const monthFmt = new Intl.DateTimeFormat(pageLang, {
+    year: "numeric",
+    month: "long",
+  });
 
-    header.classList.add("is-measuring", "is-wide");
-    menu.removeAttribute("popover");
+  document.querySelectorAll('time[data-format="date"]').forEach((el) => {
+    const iso = el.getAttribute("datetime");
+    if (!iso) return;
+    const [y, m, d] = iso.split("-").map(Number);
+    if (!y || !m || !d) return;
+    el.textContent = dateFmt.format(new Date(y, m - 1, d));
+  });
 
-    const fits = inner.scrollWidth <= inner.clientWidth;
-
-    if (fits) {
-      lastCollapsedWidth = 0;
-      menu.classList.remove("is-open");
-    } else {
-      header.classList.remove("is-wide");
-      menu.setAttribute("popover", "auto");
-      lastCollapsedWidth = width;
-      if (wasOpen) {
-        if (supportsPopover) menu.showPopover();
-        else menu.classList.add("is-open");
-      }
-    }
-
-    requestAnimationFrame(() => header.classList.remove("is-measuring"));
-  };
-
-  const ro = new ResizeObserver(measure);
-  ro.observe(header);
-  ro.observe(menu);
-  measure();
-}
+  document.querySelectorAll('[data-format="month"]').forEach((el) => {
+    const ym = el.getAttribute("data-month");
+    if (!ym) return;
+    const [y, m] = ym.split("-").map(Number);
+    if (!y || !m) return;
+    el.textContent = monthFmt.format(new Date(y, m - 1, 1));
+  });
+})();

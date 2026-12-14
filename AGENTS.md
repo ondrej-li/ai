@@ -5,9 +5,9 @@ working on this repository.
 
 ## The site in one paragraph
 
-Bilingual (English default at `/`, Czech at `/cs/`) static Hugo site for Ondra
-Linek's thoughts on artificial intelligence, themed around a modern, dark,
-minimalistic robot aesthetic. Published at **https://ai.ondralinek.cz/** by the
+Bilingual (English default at `/`, Czech at `/cs/`) static site for Ondra
+Linek's thoughts on artificial intelligence, styled as an ultra-clean, light/dark
+monthly article index (`idx`). Published at **https://ai.ondralinek.cz/** by the
 `deploy` account from `main` once deployed. Zero external scripts, zero webfonts,
 zero cookies, zero trackers.
 
@@ -68,8 +68,10 @@ Unless the user explicitly asks to keep changes local, drafted, or on a separate
 - **Bilingual parity:** Every UI string belongs in both `i18n/en.toml` and
   `i18n/cs.toml`. Every article and page belongs in both `content/en/` and
   `content/cs/` with a matching `translationKey` (see `docs/AUTHORING.md`).
-- **Visual identity:** Keep the dark, minimalistic, precision-robot aesthetic and
-  the WCAG AA contrast targets (≥ 4.5:1 text, ≥ 3:1 UI boundaries and focus rings).
+- **Visual identity:** Keep the minimal, distraction-free light/dark `idx`
+  monthly index aesthetic (780px single column, typography + `1px` hairlines, no
+  cards/shadows/hero chrome), zero rendered references to Hugo, and WCAG AA
+  contrast targets (≥ 4.5:1 text, ≥ 3:1 UI boundaries and focus rings).
 - **No infinite unpauseable animations:** Any decorative motion must either be
   finite (< 5 s, gated behind `prefers-reduced-motion: no-preference`) or have an
   accessible pause control (WCAG 2.2.2).
