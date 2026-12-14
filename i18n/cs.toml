@@ -28,6 +28,18 @@ other = "RSS"
 [lang_switch_label]
 other = "Přepnout jazyk na"
 
+[theme_dark]
+other = "Tmavý"
+
+[theme_light]
+other = "Světlý"
+
+[theme_switch_to_dark]
+other = "přepnout na tmavý režim"
+
+[theme_switch_to_light]
+other = "přepnout na světlý režim"
+
 [index_heading]
 other = "Články — ai.ondralinek.cz"
 
