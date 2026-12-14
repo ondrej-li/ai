@@ -1,43 +1,27 @@
 /* ai.ondralinek.cz — minimal monthly index theme (Variant 6D, light & dark).
-   Self-hosted Inter & JetBrains Mono, cascade layers, logical properties,
+   Self-hosted Inter + native monospace, cascade layers, logical properties,
    container queries, color-scheme override via <meta>, and forced-colors support. */
 
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-400.woff2') format('woff2');
+  font-family: "Inter";
+  src: url("/fonts/inter-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-500.woff2') format('woff2');
+  font-family: "Inter";
+  src: url("/fonts/inter-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter-600.woff2') format('woff2');
+  font-family: "Inter";
+  src: url("/fonts/inter-600.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
-  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
@@ -82,9 +66,9 @@
     --scrollbar-track: var(--bg);
     --scrollbar-thumb: #8c8c85;
 
-    /* Typography — self-hosted fonts first */
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    /* Typography — exact Variant 6D stacks */
+    --font-sans: Inter, -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
     /* Layout & rhythm */
     --container-max: 48.75rem; /* 780px */
@@ -231,16 +215,19 @@
 }
 
 @layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   html {
     background-color: var(--bg);
     color: var(--fg);
-    font-family: var(--font-sans);
-    font-size-adjust: from-font;
     line-height: 1.6;
     -webkit-text-size-adjust: 100%;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
     scrollbar-gutter: stable;
   }
 
@@ -364,14 +351,13 @@
     padding: 0.6rem 0.95rem;
     background: var(--badge-bg);
     color: var(--badge-fg);
-    font-family: var(--font-mono);
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
     border-radius: var(--radius-sm);
   }
 
-  /* Header — minimal index bar (monospace) */
+  /* Header — minimal index bar */
   .site-header {
     padding-block-start: 0.5rem;
   }
@@ -392,10 +378,10 @@
     gap: 0.55rem;
     min-block-size: 2rem;
     color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     text-decoration: none;
   }
 
@@ -439,8 +425,8 @@
     align-items: center;
     min-block-size: 2rem;
     color: var(--fg-muted);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
     font-weight: 400;
     text-decoration: none;
     transition: color 0.14s ease;
@@ -457,17 +443,17 @@
     text-underline-offset: 0.3em;
   }
 
-  /* Two-state light/dark toggle in header */
+  /* Three-state Auto -> Light -> Dark -> Auto toggle in header */
   .theme-toggle {
     display: inline-flex;
     align-items: center;
     min-block-size: 2rem;
-    padding: 0.15rem 0.45rem;
+    padding: 0.15rem 0.5rem;
     background: transparent;
     color: var(--fg-muted);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.8125rem;
     font-weight: 400;
     line-height: 1.25;
@@ -482,7 +468,7 @@
   }
 
   .theme-opt {
-    display: inline-flex;
+    display: none;
     align-items: center;
     gap: 0.35rem;
   }
@@ -491,27 +477,26 @@
     flex-shrink: 0;
   }
 
-  /* Default (light rendered): show "Dark" action, hide "Light" action */
-  .theme-opt-light {
+  /* Default (Auto: meta content="light dark") */
+  .theme-opt-auto {
+    display: inline-flex;
+  }
+
+  /* Pinned to Light */
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-opt-auto {
     display: none;
   }
 
-  /* Dark rendered via OS (unless pinned to light) or pinned to dark: swap options */
-  @media (prefers-color-scheme: dark) {
-    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-dark {
-      display: none;
-    }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-opt-light {
+    display: inline-flex;
+  }
 
-    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-opt-light {
-      display: inline-flex;
-    }
+  /* Pinned to Dark */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-auto {
+    display: none;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-dark {
-    display: none;
-  }
-
-  :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-light {
     display: inline-flex;
   }
 
@@ -531,10 +516,10 @@
   }
 
   .month-title {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
     color: var(--fg);
   }
 
@@ -569,18 +554,19 @@
     border-radius: var(--radius-sm);
     color: var(--fg);
     text-decoration: none;
-    transition: background-color 0.14s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
   }
 
-  .row-title {
+  /* Article title in the index list — exact Variant 6D values */
+  .article-title {
     grid-area: title;
     font-family: var(--font-sans);
-    font-size: 0.96875rem;
+    font-size: 15.5px;
     font-weight: 500;
-    letter-spacing: -0.015em;
+    font-style: normal;
     line-height: 1.4;
+    letter-spacing: -0.01em;
     color: var(--fg);
-    transition: color 0.14s ease;
   }
 
   .row-date {
@@ -608,28 +594,27 @@
     white-space: nowrap;
   }
 
+  /* Full-inverse hover state (no bolding) */
   .article-row:hover {
-    background: var(--surface-hover);
+    background-color: var(--fg);
+    color: var(--bg);
     text-decoration: none;
   }
 
-  .article-row:hover .row-title {
-    color: var(--accent);
+  .article-row:hover .article-title {
+    color: var(--bg);
+    font-weight: 500;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .row-title {
-      transition: color 0.14s ease, translate 0.14s ease;
-    }
-
-    .article-row:hover .row-title {
-      translate: 2px 0;
-    }
+  .article-row:hover .row-date,
+  .article-row:hover .row-sep,
+  .article-row:hover .row-read {
+    color: color-mix(in oklab, var(--bg) 78%, var(--fg));
   }
 
   @media (min-width: 40rem) {
     .article-row {
-      grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+      grid-template-columns: 7.25rem minmax(0, 1fr) auto;
       grid-template-areas: "date title read";
       column-gap: 1rem;
       row-gap: 0;
@@ -665,21 +650,27 @@
     border-radius: var(--radius-sm);
     color: var(--fg);
     text-decoration: none;
-    transition: background-color 0.14s ease;
+    transition: background-color 0.12s ease, color 0.12s ease;
   }
 
   .term-row:hover {
-    background: var(--surface-hover);
+    background-color: var(--fg);
+    color: var(--bg);
     text-decoration: none;
   }
 
   .term-row:hover .term-name {
-    color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .term-row:hover .term-count {
+    color: color-mix(in oklab, var(--bg) 78%, var(--fg));
   }
 
   .term-name {
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
     font-weight: 500;
   }
 
@@ -736,6 +727,7 @@
     display: inline-flex;
     align-items: center;
     min-block-size: 1.75rem;
+    font-family: var(--font-sans);
     color: var(--fg-muted);
     text-decoration: underline;
     text-decoration-color: var(--border-ui);
@@ -1099,9 +1091,8 @@
   }
 
   .comments-status {
-    font-family: var(--font-mono);
     color: var(--fg-muted);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 
   .comment-list {
@@ -1289,10 +1280,9 @@
     color: var(--error);
   }
 
-  /* Footer (monospace) */
+  /* Footer */
   .site-footer {
     margin-block-start: 1rem;
-    font-family: var(--font-mono);
   }
 
   .footer-inner {
@@ -1303,8 +1293,9 @@
     gap: 0.75rem 1.5rem;
     padding-block: 1.5rem 2.5rem;
     border-block-start: 1px solid var(--border);
+    font-family: var(--font-sans);
     color: var(--fg-muted);
-    font-size: 0.8125rem;
+    font-size: 0.84rem;
   }
 
   .footer-meta {
@@ -1375,6 +1366,21 @@
     .comment-field textarea,
     .btn {
       border-color: CanvasText;
+    }
+
+    .article-row:hover,
+    .term-row:hover {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .article-row:hover .article-title,
+    .article-row:hover .row-date,
+    .article-row:hover .row-sep,
+    .article-row:hover .row-read,
+    .term-row:hover .term-name,
+    .term-row:hover .term-count {
+      color: HighlightText;
     }
 
     .idx-badge,

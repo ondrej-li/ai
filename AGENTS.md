@@ -9,7 +9,7 @@ Bilingual (English default at `/`, Czech at `/cs/`) static site for Ondra
 Linek's thoughts on artificial intelligence, styled as an ultra-clean, light/dark
 monthly article index (`idx`). Published at **https://ai.ondralinek.cz/** by the
 `deploy` account from `main` once deployed. Zero external scripts, zero third-party
-webfonts (self-hosted Inter & JetBrains Mono), zero cookies, zero trackers.
+webfonts (self-hosted Inter + native system monospace), zero cookies, zero trackers.
 
 ## Local Modern Web Guidance reference (MANDATORY)
 

@@ -14,7 +14,7 @@
       {{- range .Pages }}
       <li>
         <a class="article-row" href="{{ .RelPermalink }}">
-          <span class="row-title">{{ .Title }}</span>
+          <span class="article-title">{{ .Title }}</span>
           <time class="row-date mono" datetime="{{ .Date.Format "2006-01-02" }}" data-format="date">{{ .Date.Format "2006-01-02" }}</time>
           <span class="row-sep mono" aria-hidden="true">·</span>
           <span class="row-read mono">{{ i18n "reading_time_short" .ReadingTime }}</span>

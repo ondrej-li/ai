@@ -1,6 +1,7 @@
-/* Progressive locale date formatting & two-state color-scheme toggle.
+/* Progressive locale date formatting & 3-state color-scheme selector.
    Dates fall back to static ISO strings (YYYY-MM-DD / YYYY-MM) without JS.
-   Color scheme defaults to system preference (meta content="light dark"). */
+   Color scheme defaults to Auto (meta content="light dark") and cycles:
+   auto -> light -> dark -> auto. */
 
 (() => {
   /* 1. Locale-aware date & month formatting */
@@ -35,49 +36,46 @@
     });
   }
 
-  /* 2. Two-state light/dark toggle synced with <meta name="color-scheme"> */
+  /* 2. Three-state Auto -> Light -> Dark -> Auto toggle */
   const STORAGE_KEY = "color-scheme";
   const meta = document.querySelector('meta[name="color-scheme"]');
   const toggleBtn = document.querySelector("[data-theme-toggle]");
-  const darkMql = window.matchMedia("(prefers-color-scheme: dark)");
 
   if (!meta || !toggleBtn) return;
 
   const readStored = () => {
     try {
       const v = localStorage.getItem(STORAGE_KEY);
-      return v === "light" || v === "dark" ? v : null;
+      return v === "light" || v === "dark" ? v : "auto";
     } catch {
-      return null;
+      return "auto";
     }
   };
 
-  const applyMeta = (scheme) => {
-    meta.setAttribute("content", scheme === "light" || scheme === "dark" ? scheme : "light dark");
+  const applyMode = (mode) => {
+    meta.setAttribute("content", mode === "light" || mode === "dark" ? mode : "light dark");
   };
 
   toggleBtn.addEventListener("click", () => {
-    const osScheme = darkMql.matches ? "dark" : "light";
-    const activeMeta = meta.getAttribute("content");
-    const current = activeMeta === "light" || activeMeta === "dark" ? activeMeta : osScheme;
-    const target = current === "dark" ? "light" : "dark";
+    const active = meta.getAttribute("content");
+    const current = active === "light" ? "light" : active === "dark" ? "dark" : "auto";
+    const next = current === "auto" ? "light" : current === "light" ? "dark" : "auto";
 
-    if (target === osScheme) {
+    if (next === "auto") {
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch {}
-      applyMeta(null);
     } else {
       try {
-        localStorage.setItem(STORAGE_KEY, target);
+        localStorage.setItem(STORAGE_KEY, next);
       } catch {}
-      applyMeta(target);
     }
+    applyMode(next);
   });
 
   window.addEventListener("storage", (e) => {
     if (e.key === STORAGE_KEY || e.key === null) {
-      applyMeta(readStored());
+      applyMode(readStored());
     }
   });
 })();

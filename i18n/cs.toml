@@ -28,11 +28,17 @@ other = "RSS"
 [lang_switch_label]
 other = "Přepnout jazyk na"
 
+[theme_auto]
+other = "Auto"
+
 [theme_dark]
 other = "Tmavý"
 
 [theme_light]
 other = "Světlý"
+
+[theme_switch_to_auto]
+other = "přepnout na automatický režim"
 
 [theme_switch_to_dark]
 other = "přepnout na tmavý režim"
