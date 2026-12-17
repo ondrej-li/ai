@@ -833,6 +833,26 @@
     margin-block: 2rem;
   }
 
+  .prose figure {
+    display: grid;
+    gap: 0.55rem;
+    margin-block: 1.75rem;
+  }
+
+  .prose figure img {
+    inline-size: 100%;
+    block-size: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  .prose figcaption {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
   /* Responsive data tables */
   .prose .table-wrapper {
     inline-size: 100%;
@@ -1384,6 +1404,7 @@
     .code-block,
     .prose table,
     .prose tbody tr,
+    .prose figure img,
     .comment-item,
     .comment-form,
     .comment-field input,
